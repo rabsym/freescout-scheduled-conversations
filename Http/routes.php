@@ -17,8 +17,10 @@
  */
 
 $routeOptions = [
-    'middleware' => 'web',
-    'namespace' => 'Modules\ScheduledConversations\Http\Controllers'
+    // Security (GHSA-gq6c-jwmq-c4g2): all module routes require an authenticated FreeScout user.
+    'middleware' => ['web', 'auth', 'roles'],
+    'roles'      => ['admin', 'user'],
+    'namespace'  => 'Modules\ScheduledConversations\Http\Controllers'
 ];
 
 $subdirectory = \Helper::getSubdirectory();

@@ -82,6 +82,12 @@ class ScheduledConversationsController extends Controller
      */
     public function searchCustomers(Request $request)
     {
+        // Security (GHSA-gq6c-jwmq-c4g2): only users allowed to manage scheduled
+        // conversations may search customers (names and emails).
+        if (!ScheduledConversation::canManage()) {
+            return response()->json([], 403);
+        }
+
         $search = $request->input('q', '');
         
         if (strlen($search) < 2) {
@@ -138,7 +144,7 @@ class ScheduledConversationsController extends Controller
             'user_id'          => auth()->user()->id,
             'status'           => $request->has('active') ? ScheduledConversation::STATUS_ACTIVE : ScheduledConversation::STATUS_PAUSED,
             'subject'          => $request->subject,
-            'body'             => $request->body,
+            'body'             => \Helper::purifyHtml($request->body),
             'destination_type' => $request->destination_type,
             'destination_value'=> $destinationValue,
             'frequency_type'   => $request->frequency_type,
@@ -236,7 +242,7 @@ class ScheduledConversationsController extends Controller
         $scheduled->update([
             'status'           => $request->has('active') ? ScheduledConversation::STATUS_ACTIVE : ScheduledConversation::STATUS_PAUSED,
             'subject'          => $request->subject,
-            'body'             => $request->body,
+            'body'             => \Helper::purifyHtml($request->body),
             'destination_type' => $request->destination_type,
             'destination_value'=> $destinationValue,
             'frequency_type'   => $request->frequency_type,

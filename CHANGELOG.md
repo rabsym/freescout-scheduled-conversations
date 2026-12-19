@@ -4,6 +4,19 @@ All notable changes to this module are documented here.
 
 ---
 
+## v1.9.3 — 19 December 2026 - Security fix
+
+### Security
+- **Unauthenticated customer search (GHSA-gq6c-jwmq-c4g2)** - The customer search endpoint
+(`/scheduled-conversations/search-customers`) could be called without logging in and returned
+customer names and email addresses. All module routes now require an authenticated FreeScout
+user, and customer search is limited to users who can manage scheduled conversations.
+- **Stored XSS in message body** - The message body is now sanitized with FreeScout's HTML
+purifier when saved, when displayed in the read-only view and edit form, and when the
+conversation is sent. Template variables inserted into the body are HTML-escaped.
+
+---
+
 ## v1.9.2 — 13 October 2026 - Fix embedded image truncation
 
 ### Fixed

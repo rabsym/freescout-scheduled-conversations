@@ -442,9 +442,9 @@
                                 @if ($isProActive)
                                     <div id="is-pro-active" style="display:none;"></div>
                                     @include('partials/editor')
-                                    <textarea name="body" id="body" class="form-control js-pro-editor" rows="12">{{ old('body', $scheduled->body) }}</textarea>
+                                    <textarea name="body" id="body" class="form-control js-pro-editor" rows="12">{{ old('body', \Helper::purifyHtml($scheduled->body)) }}</textarea>
                                 @else
-                                    <textarea name="body" id="body" class="form-control js-std-editor" rows="12">{{ old('body', $scheduled->body) }}</textarea>
+                                    <textarea name="body" id="body" class="form-control js-std-editor" rows="12">{{ old('body', \Helper::purifyHtml($scheduled->body)) }}</textarea>
                                 @endif
                             </div>
                             @if ($errors->has('body'))

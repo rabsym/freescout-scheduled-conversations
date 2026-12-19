@@ -232,7 +232,7 @@ class ProcessScheduledConversations extends Command
             $isInternal = ($scheduled->destination_type === ScheduledConversation::DESTINATION_INTERNAL);
 
             $subject = $this->replaceVariables($scheduled->subject, $scheduled);
-            $body    = $this->replaceVariables($scheduled->body, $scheduled);
+            $body    = \Helper::purifyHtml($this->replaceVariables($scheduled->body, $scheduled, true));
 
             // Build conversation data (used only for email/customer destination types).
             // For internal we build the conversation manually — see below.
@@ -484,7 +484,7 @@ class ProcessScheduledConversations extends Command
      * {mailbox_name}  - Name of the mailbox this scheduled conversation belongs to
      * {user_name}     - Full name of the user who created the scheduled conversation
      */
-    protected function replaceVariables($text, $scheduled)
+    protected function replaceVariables($text, $scheduled, $escapeHtml = false)
     {
         $customer = null;
         if ($scheduled->destination_type === ScheduledConversation::DESTINATION_CUSTOMER) {
@@ -504,6 +504,13 @@ class ProcessScheduledConversations extends Command
             '{mailbox_name}'  => $scheduled->mailbox->name,
             '{user_name}'     => $scheduled->user ? $scheduled->user->getFullName() : '[not available]',
         ];
+
+        // Values such as {customer_name} may come from inbound emails: escape them in HTML bodies.
+        if ($escapeHtml) {
+            $variables = array_map(function ($v) {
+                return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+            }, $variables);
+        }
 
         return str_replace(array_keys($variables), array_values($variables), $text);
     }

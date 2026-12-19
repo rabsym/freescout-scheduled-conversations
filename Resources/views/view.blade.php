@@ -75,7 +75,7 @@
             <div class="form-group">
                 <label class="control-label">{{ __('Message') }}</label>
                 <div class="well well-sm" style="min-height: 80px; margin-top: 5px;">
-                    {!! $scheduled->body !!}
+                    {!! \Helper::purifyHtml($scheduled->body) !!}
                 </div>
             </div>
 
