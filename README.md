@@ -139,6 +139,9 @@ GNU General Public License v3.0 — see the LICENSE file for details.
 
 ## Changelog
 
+### v1.9.4 — 23 December 2026
+Fix: rich text editor now loads when the Extended Editor module is not installed.
+
 ### v1.9.3 — 19 December 2026
 Security fix (GHSA-gq6c-jwmq-c4g2): customer search required no login; all routes now require authentication. Message body is now sanitized against stored XSS. Upgrading is strongly recommended.
 

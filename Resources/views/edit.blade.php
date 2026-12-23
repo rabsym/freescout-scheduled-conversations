@@ -439,9 +439,10 @@
                                     $proModule   = \Module::find('Extended Editor');
                                     $isProActive = ($proModule && $proModule->enabled());
                                 @endphp
+                                {{-- Load Summernote (JS/CSS) in both modes; previously only loaded with Extended Editor --}}
+                                @include('partials/editor')
                                 @if ($isProActive)
                                     <div id="is-pro-active" style="display:none;"></div>
-                                    @include('partials/editor')
                                     <textarea name="body" id="body" class="form-control js-pro-editor" rows="12">{{ old('body', \Helper::purifyHtml($scheduled->body)) }}</textarea>
                                 @else
                                     <textarea name="body" id="body" class="form-control js-std-editor" rows="12">{{ old('body', \Helper::purifyHtml($scheduled->body)) }}</textarea>

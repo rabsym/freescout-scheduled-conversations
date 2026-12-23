@@ -4,6 +4,15 @@ All notable changes to this module are documented here.
 
 ---
 
+## v1.9.4 — 23 December 2026 - Fix rich text editor without Extended Editor
+
+### Fixed
+- **Rich text editor not loading** - When the Extended Editor module was not installed,
+Summernote was never loaded, so the message body fell back to a plain textarea (no toolbar,
+no image pasting) and a JavaScript error was thrown. Summernote is now always loaded.
+
+---
+
 ## v1.9.3 — 19 December 2026 - Security fix
 
 ### Security

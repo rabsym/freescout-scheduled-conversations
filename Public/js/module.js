@@ -191,6 +191,12 @@ var scheduledEditorLock = false;
 function initScheduledConvEditor() {
     // Abort if already initializing or already initialized
     if (scheduledEditorLock) return;
+
+    // Safety net: if Summernote is not loaded, keep the plain textarea usable
+    if (typeof $.fn.summernote !== 'function') {
+        console.warn("Scheduled Conversations: Summernote not loaded, using plain textarea.");
+        return;
+    }
     
     var $proEditor = $('.js-pro-editor');
     var $stdEditor = $('.js-std-editor');
